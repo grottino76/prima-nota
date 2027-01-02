@@ -63,6 +63,19 @@ li .val{flex:none;text-align:right}
 h3{font-size:15px;margin:18px 0 4px}
 details{border-top:1px solid var(--line);padding:12px 0 0;margin-top:12px}summary{font-weight:600;cursor:pointer;min-height:32px}
 #mod{margin:8px 0;border:2px solid var(--gold)}
+
+/* inserimento: bianco, oro, tasti grandi */
+section[data-tab="Registra"]{--card:#fff;--fg:#14213a;--mut:#5d6880;--line:#e3d5b0;--bg:#fbf9f3;--in:#1b7a4b;--out:#b3362b;--navy:#14284b;--gold:#c9a24a;background:#fff;color:#14213a;color-scheme:light;border:1.5px solid #c9a24a;border-top:6px solid #c9a24a}
+section[data-tab="Registra"] #tipi{background:#fff;padding:0;gap:8px}
+section[data-tab="Registra"] #tipi button{min-height:64px;border:2px solid #e3d5b0;font-weight:700;font-size:17px;background:#fff;color:#14284b}
+section[data-tab="Registra"] #tipi button[aria-pressed="true"]{background:#14284b;color:#fff;border-color:#c9a24a}
+section[data-tab="Registra"] input,section[data-tab="Registra"] select{min-height:52px;border:1.5px solid #e3d5b0;font-size:17px}
+section[data-tab="Registra"] #impC,section[data-tab="Registra"] #impE,section[data-tab="Registra"] #impV,section[data-tab="Registra"] .s-imp{font-size:24px;font-weight:700}
+section[data-tab="Registra"] button{min-height:52px}
+section[data-tab="Registra"] .primary{min-height:60px;font-size:19px;background:#fff;color:#14284b;border:2.5px solid #c9a24a;border-radius:999px;box-shadow:0 4px 14px -8px #a87f24}
+section[data-tab="Registra"] .primary:active{background:#f6eed8}
+section[data-tab="Registra"] .primary:disabled{opacity:.5}
+section[data-tab="Registra"] .msg{color:#8a6716}
 </style>
 </head><body>
 <main>
