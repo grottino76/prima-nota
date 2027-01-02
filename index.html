@@ -31,6 +31,9 @@ li button{width:auto;padding:4px 10px;font-size:13px}
 .msg{color:var(--gold);font-size:14px;margin:0}
 
 /* veste grafica */
+section[data-tab="Registra"] #tipi button:last-child:nth-child(odd){grid-column:1/-1}
+.tiles p:last-child{grid-column:1/-1}
+section[data-tab="Registra"] #tipi{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
 .rc{display:flex;justify-content:space-between;gap:8px;margin:4px 0}.verdetto{font-size:22px;font-weight:700;margin:10px 0 0;text-align:center}
 .hero.corto .sedi,.hero.corto .tiles{display:none}
 body{padding-bottom:96px;-webkit-tap-highlight-color:transparent}
@@ -87,7 +90,7 @@ section[data-tab="Registra"] .msg{color:#8a6716}
 <div class="box" id="app" hidden>
 <section class="card hero" id="hero"><small style="color:#c9d3ea" id="heroTit"></small><div class="periodo"><label>Dal<input type="date" id="dal" min="2026-12-01"></label><label>Al<input type="date" id="al" min="2026-12-01"></label></div>
 <div class="rapidi"><button type="button" data-p="oggi">Oggi</button><button type="button" data-p="settimana">Questa settimana</button><button type="button" data-p="mese">Questo mese</button><button type="button" data-p="tutto">Tutto</button></div>
-<div class="due"><span>Saldo contanti del periodo<b class="num" id="cassa">–</b></span></div><div class="sedi num" id="persede"></div><div class="tiles"><p>Riporto iniziale<b class="num" id="rip">–</b></p><p>Incassi contanti<b class="num" id="incC">–</b></p><p>Spese contanti<b class="num" id="spC">–</b></p><p>Versato in banca<b class="num" id="vers">–</b></p><p>Incassi POS<b class="num" id="incP">–</b></p><p><span id="finel">In cassa</span><b class="num" id="fine">–</b></p></div></section>
+<div class="due"><span>Saldo contanti del periodo<b class="num" id="cassa">–</b></span></div><div class="sedi num" id="persede"></div><div class="tiles"><p>Riporto iniziale<b class="num" id="rip">–</b></p><p>Incassi contanti<b class="num" id="incC">–</b></p><p>Spese contanti<b class="num" id="spC">–</b></p><p>Versato in banca<b class="num" id="vers">–</b></p><p>Incassi POS<b class="num" id="incP">–</b></p><p>Prelievi dalla banca<b class="num" id="prelB">–</b></p><p>Prelievi titolare<b class="num" id="prelT">–</b></p><p>Svuotamenti cassa<b class="num" id="svuot">–</b></p><p><span id="finel">In cassa</span><b class="num" id="fine">–</b></p></div></section>
 <nav class="row" id="tabs"></nav>
 <section class="card" data-tab="Registra">
 <form id="f">
@@ -97,7 +100,9 @@ section[data-tab="Registra"] .msg{color:#8a6716}
 <div class="box" id="bIn"><div class="row"><label>Contanti (€)<input id="impC" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><label>POS (€)<input id="impE" inputmode="decimal" placeholder="0,00" autocomplete="off"></label></div><label>Voce<select id="cat"></select></label></div>
 <div class="box" id="bSp"><div class="box" id="spese"></div><button type="button" id="piu">+ Aggiungi un'altra spesa</button></div>
 <datalist id="forn"></datalist>
-<div class="box" id="bVer"><label>Contanti versati in banca (€)<input id="impV" inputmode="decimal" placeholder="0,00" autocomplete="off"></label></div>
+<div class="box" id="bVer"><label>Versamento in banca di tutta l'azienda (€)<input id="impV" inputmode="decimal" placeholder="0,00" autocomplete="off"></label></div>
+<div class="box" id="bPre"><label>Importo prelevato (€)<input id="impP" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><label>Tipo di prelievo<select id="prda"><option value="Banca">Dalla banca, entra in cassa</option><option value="Titolare">Dalla cassa, prelievo del titolare</option></select></label></div>
+<div class="box" id="bSv"><label>Contanti ritirati dal cassetto (€)<input id="impS" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><small id="svinfo"></small><button type="button" id="svtutto">Svuota tutto</button></div>
 <label id="lnota">Nota (facoltativa)<input id="nota" maxlength="120"></label>
 <b class="num" id="totIns"></b>
 <button class="primary" id="salva" disabled>Registra</button>
@@ -109,7 +114,7 @@ section[data-tab="Registra"] .msg{color:#8a6716}
 <label>Contanti contati adesso (€)<input id="ch-contato" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
 <button class="primary" id="ch-ok">Controlla e salva la chiusura</button><div id="ch-esito" role="status"></div></form></details>
 </section>
-<section class="card" data-tab="Movimenti" hidden><header><h2>Movimenti</h2><small class="quando"></small></header><div class="filtri"><input id="cerca" type="search" placeholder="Cerca fornitore, fattura, nota…" aria-label="Cerca"><div class="row"><select id="ftipo" aria-label="Tipo"><option value="">Tutti i tipi</option><option value="Incasso">Incassi</option><option value="Spesa">Spese</option><option value="Versamento">Versamenti</option></select><select id="fsed" aria-label="Attività"><option value="">Tutte le attività</option></select></div></div>
+<section class="card" data-tab="Movimenti" hidden><header><h2>Movimenti</h2><small class="quando"></small></header><div class="filtri"><input id="cerca" type="search" placeholder="Cerca fornitore, fattura, nota…" aria-label="Cerca"><div class="row"><select id="ftipo" aria-label="Tipo"><option value="">Tutti i tipi</option><option value="Incasso">Incassi</option><option value="Spesa">Spese</option><option value="Versamento">Versamenti</option><option value="Prelievo">Prelievi</option><option value="Svuotamento">Svuotamenti</option></select><select id="fsed" aria-label="Attività"><option value="">Tutte le attività</option></select></div></div>
 <form id="mod" class="card" hidden><b id="modt"></b><div class="row"><label>Importo (€)<input id="m-imp" inputmode="decimal"></label><label>Data<input type="date" id="m-data" min="2026-12-01"></label></div><label id="m-lmet">Pagamento<select id="m-met"><option value="Contanti">Contanti</option><option value="Elettronico">POS / elettronico</option><option value="Bonifico">Bonifico</option></select></label><div class="box" id="m-sp"><label>Fornitore<input id="m-forn" list="forn" maxlength="60"></label><div class="row"><label>N. fattura<input id="m-fatt" maxlength="30"></label><label>Data fattura<input type="date" id="m-dfat"></label></div></div><label>Nota<input id="m-nota" maxlength="120"></label><button class="primary">Salva le modifiche</button><button type="button" id="m-no">Annulla</button><p class="msg" id="m-msg" role="status"></p></form>
 <ul id="lista"></ul></section>
 <section class="card" data-tab="Riepilogo" hidden><header><h2>Riepilogo</h2><small class="quando"></small></header>
@@ -133,17 +138,21 @@ section[data-tab="Registra"] .msg{color:#8a6716}
 <script>
 (()=>{
 const SEDI={bar:"Bar storico",lab:"Principe Umberto",chiaiolella:"Chiaiolella"},K=Object.keys(SEDI),PRIMO="2026-12";
-const CAT={Incasso:["Corrispettivi giornalieri","Ordini e consegne","Altro incasso"],Spesa:["Materie prime","Fornitori vari","Utenze","Personale","Manutenzione","Altra spesa"],Versamento:[]};
+SEDI.az="Cassa centrale";
+const SOLOADMIN=t=>CENTRALE(t)||t==="Svuotamento";
+const CENTRALE=t=>t==="Versamento"||t==="Prelievo";
+const effetto=m=>m.tipo==="Svuotamento"?0:m.tipo==="Versamento"?-m.cents:m.tipo==="Prelievo"?(m.metodo==="Banca"?m.cents:-m.cents):m.metodo!=="Contanti"?0:m.tipo==="Incasso"?m.cents:-m.cents;
+const CAT={Incasso:["Corrispettivi giornalieri","Ordini e consegne","Altro incasso"],Spesa:["Materie prime","Fornitori vari","Utenze","Personale","Manutenzione","Altra spesa"],Versamento:[],Prelievo:[],Svuotamento:[]};
 const $=id=>document.getElementById(id),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const eur=c=>(c/100).toLocaleString("it-IT",{style:"currency",currency:"EUR",useGrouping:"always"});
 const oggi=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"});
 let mio="",tipo="Incasso",tab="Registra",mese=oggi().slice(0,7)<PRIMO?PRIMO:oggi().slice(0,7),dal=mese+"-01",al=oggi();
 let db=null,live={},prima=[],saldi={},unsub=[],giro=0,pronto=false,toccata=false,puo=true;
-const vis=()=>mio==="admin"?K:[mio];
+const vis=()=>mio==="admin"?[...K,"az"]:[mio];
 const finoAl=()=>prima.concat(vis().flatMap(k=>live[k]||[])).filter(m=>m.data<=al);
 const righe=()=>finoAl().filter(m=>m.data>=dal).sort((a,b)=>(b.data+b.creato).localeCompare(a.data+a.creato));
 const giorno=d=>d.split("-").reverse().join("/");
-function somma(list,k){let cassa=(saldi[k]||{}).cassa||0,banca=(saldi[k]||{}).banca||0;for(const m of list){if(m.sede!==k)continue;if(m.tipo==="Versamento"){cassa-=m.cents;banca+=m.cents;continue}const v=m.tipo==="Incasso"?m.cents:-m.cents;if(m.metodo==="Contanti")cassa+=v;else banca+=v}return{cassa,banca}}
+function somma(list,k){let cassa=(saldi[k]||{}).cassa||0,banca=(saldi[k]||{}).banca||0;for(const m of list){if(m.tipo==="Svuotamento"){if(m.sede===k)cassa-=m.cents;if(k==="az")cassa+=m.cents;continue}if(m.sede!==k)continue;if(m.tipo==="Versamento"){cassa-=m.cents;banca+=m.cents;continue}if(m.tipo==="Prelievo"){if(m.metodo==="Banca"){cassa+=m.cents;banca-=m.cents}else cassa-=m.cents;continue}const v=m.tipo==="Incasso"?m.cents:-m.cents;if(m.metodo==="Contanti")cassa+=v;else banca+=v}return{cassa,banca}}
 let inCassa={};
 function render(){
  const r=righe(),tutti=finoAl(),prima_=tutti.filter(m=>m.data<dal);let periodo=0,fine=0,rip=0;$("persede").replaceChildren();inCassa={};
@@ -156,8 +165,10 @@ function render(){
  $("incC").textContent=v(tot(m=>m.tipo==="Incasso"&&m.metodo==="Contanti"));
  $("spC").textContent=v(tot(m=>m.tipo==="Spesa"&&m.metodo==="Contanti"));
  $("vers").textContent=v(tot(m=>m.tipo==="Versamento"));
+ $("prelB").textContent=v(tot(m=>m.tipo==="Prelievo"&&m.metodo==="Banca"));$("prelT").textContent=v(tot(m=>m.tipo==="Prelievo"&&m.metodo==="Titolare"));
+ $("svuot").textContent=v(tot(m=>m.tipo==="Svuotamento"));
  $("incP").textContent=v(tot(m=>m.tipo==="Incasso"&&m.metodo!=="Contanti"));
- lista(r);tabelle(r);analisi(r);chiusure();
+ lista(r);tabelle(r);analisi(r);chiusure();cassetto();
 }
 function lista(r){
  const ul=$("lista");ul.replaceChildren();
@@ -166,21 +177,26 @@ function lista(r){
  if(!f.length)ul.append(el("li",!pronto?"Caricamento…":r.length?"Nessun movimento con questi filtri.":"Nessun movimento in questo periodo. Aggiungilo dalla scheda Registra."));
  let g="";
  for(const m of f){
-  if(m.data!==g){g=m.data;const d=f.filter(x=>x.data===g),n=d.reduce((a,x)=>a+(x.metodo!=="Contanti"&&x.tipo!=="Versamento"?0:x.tipo==="Incasso"?x.cents:-x.cents),0),h=el("li",null,"giorno");h.append(el("b",new Date(g+"T12:00:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})),el("b","contanti "+(n>0?"+ ":"")+eur(n),"num"));ul.append(h)}
-  const li=el("li"),cl=m.tipo==="Spesa"?"out":m.tipo==="Incasso"?"in":"",s=el("span",m.tipo==="Versamento"?"Versamento in banca":m.fornitore||m.categoria);
-  s.append(el("small",[SEDI[m.sede],m.fornitore?m.categoria:"",m.tipo==="Versamento"?"":m.tipo==="Incasso"&&m.metodo!=="Contanti"?"POS":m.metodo,m.fattura||m.dataFattura?"fatt. "+(m.fattura||"")+(m.dataFattura?" del "+giorno(m.dataFattura):""):"",m.nota,m.attesa?"in invio…":""].filter(Boolean).join(" · ")));
+  if(m.data!==g){g=m.data;const d=f.filter(x=>x.data===g),n=d.reduce((a,x)=>a+effetto(x),0),h=el("li",null,"giorno");h.append(el("b",new Date(g+"T12:00:00").toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})),el("b","contanti "+(n>0?"+ ":"")+eur(n),"num"));ul.append(h)}
+  const li=el("li"),cl=m.tipo==="Spesa"?"out":m.tipo==="Incasso"?"in":"",s=el("span",nomeMov(m));
+  s.append(el("small",[SEDI[m.sede],m.fornitore?m.categoria:"",SOLOADMIN(m.tipo)?"":m.tipo==="Incasso"&&m.metodo!=="Contanti"?"POS":m.metodo,m.fattura||m.dataFattura?"fatt. "+(m.fattura||"")+(m.dataFattura?" del "+giorno(m.dataFattura):""):"",m.nota,m.attesa?"in invio…":""].filter(Boolean).join(" · ")));
   const mo=el("button","Modifica");mo.type="button";mo.disabled=!puo;mo.onclick=()=>apriModifica(m);
   const x=el("button","Elimina");x.type="button";x.disabled=!puo;x.onclick=()=>{if(x.dataset.ok){db.collection("movimenti").doc(m.id).delete().then(()=>{if(m.data.slice(0,7)<mese)carica()}).catch(()=>$("stato").textContent="Eliminazione non riuscita. Riprova.")}else{x.dataset.ok=1;x.textContent="Confermi?"}};
   const az=el("div",null,"az");az.append(mo,x);
-  li.append(el("i",null,cl),s,el("b",(m.tipo==="Spesa"?"− ":m.tipo==="Incasso"?"+ ":"")+eur(m.cents),"num val "+cl),az);ul.append(li)}
+  li.append(el("i",null,cl),s,el("b",(m.tipo==="Spesa"||m.metodo==="Titolare"?"− ":m.tipo==="Incasso"||m.metodo==="Banca"&&m.tipo==="Prelievo"?"+ ":"")+eur(m.cents),"num val "+cl),az);ul.append(li)}
 }
+function cassetto(){
+ const k=$("fsede").value,ok=pronto&&al>=oggi(),c=inCassa[k]||0;
+ $("svinfo").textContent=ok?"Nel cassetto di "+SEDI[k]+" risultano "+eur(c):"Per vedere quanto c'è nel cassetto, tocca Oggi in alto.";
+ $("svtutto").disabled=!ok||c<=0;$("svtutto").onclick=()=>{$("impS").value=testo(c);totale()}}
+const nomeMov=m=>m.tipo==="Svuotamento"?"Svuotamento cassa":m.tipo==="Versamento"?"Versamento in banca":m.tipo==="Prelievo"?(m.metodo==="Banca"?"Prelievo dalla banca":"Prelievo titolare"):m.fornitore||m.categoria;
 let inModifica=null;
 function apriModifica(m){inModifica=m;$("mod").hidden=false;$("modt").textContent="Modifica "+m.tipo.toLowerCase()+" - "+SEDI[m.sede];
- $("m-imp").value=testo(m.cents);$("m-data").value=m.data;$("m-met").value=m.metodo==="POS"?"Elettronico":m.metodo;$("m-lmet").hidden=m.tipo==="Versamento";$("m-sp").hidden=m.tipo!=="Spesa";
+ $("m-imp").value=testo(m.cents);$("m-data").value=m.data;$("m-met").value=m.metodo==="POS"?"Elettronico":m.metodo;$("m-lmet").hidden=SOLOADMIN(m.tipo);$("m-sp").hidden=m.tipo!=="Spesa";
  $("m-forn").value=m.fornitore||"";$("m-fatt").value=m.fattura||"";$("m-dfat").value=m.dataFattura||"";$("m-nota").value=m.nota||"";$("m-msg").textContent="";$("mod").scrollIntoView({block:"center"})}
 function salvaModifica(e){e.preventDefault();const m=inModifica,c=cents($("m-imp").value),d=$("m-data").value;
  if(!(c>0)||!d||d<PRIMO)return $("m-msg").textContent="Controlla importo e data.";
- const o={cents:c,data:d,mese:d.slice(0,7),metodo:m.tipo==="Versamento"?"Contanti":$("m-met").value,nota:$("m-nota").value.trim()};
+ const o={cents:c,data:d,mese:d.slice(0,7),metodo:SOLOADMIN(m.tipo)?m.metodo:$("m-met").value,nota:$("m-nota").value.trim()};
  if(m.tipo==="Spesa"){o.fornitore=nomeNoto($("m-forn").value);o.fattura=$("m-fatt").value.trim();o.dataFattura=$("m-dfat").value;salvaFornitori([o])}
  $("m-msg").textContent="Salvataggio…";
  db.collection("movimenti").doc(m.id).update(o).then(()=>{if(inModifica===m){inModifica=null;$("mod").hidden=true}if(m.mese<mese||o.mese<mese)carica()}).catch(()=>$("m-msg").textContent="Modifica non salvata. Riprova.")}
@@ -188,7 +204,7 @@ function tabelle(r){
  const t=$("tab");t.replaceChildren();const riga=(a,th)=>{const tr=el("tr");a.forEach(v=>tr.append(el(th?"th":"td",v,"num")));t.append(tr)};
  for(const [titolo,tp,altro] of[["Incassi","Incasso","POS"],["Spese","Spesa","Banca"]]){
   riga([titolo,"Contanti",altro],true);let C=0,P=0;
-  for(const k of vis()){let x=0,y=0;for(const m of r)if(m.sede===k&&m.tipo===tp){if(m.metodo==="Contanti")x+=m.cents;else y+=m.cents}C+=x;P+=y;riga([SEDI[k],eur(x),eur(y)])}
+  for(const k of vis().filter(k=>k!=="az")){let x=0,y=0;for(const m of r)if(m.sede===k&&m.tipo===tp){if(m.metodo==="Contanti")x+=m.cents;else y+=m.cents}C+=x;P+=y;riga([SEDI[k],eur(x),eur(y)])}
   if(mio==="admin")riga(["Totale",eur(C),eur(P)],true);
  }
 }
@@ -210,7 +226,7 @@ async function carica(){
  for(const k of vis())unsub.push(q(k,mese).onSnapshot(sn=>{live[k]=sn.docs.map(map);if(!sn.metadata.fromCache){ok.add(k)}if(ok.size===vis().length){pronto=true;$("stato").textContent=puo?"":"Puoi solo leggere: chiedi al titolare il permesso di modifica."}render()},errore));
 }
 function scheda(n){tab=n;$("hero").classList.toggle("corto",n!=="Registra");document.querySelectorAll("[data-tab]").forEach(s=>s.hidden=s.dataset.tab!==n);[...$("tabs").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===n))}
-function scegliTipo(t){tipo=t;[...$("tipi").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));$("cat").replaceChildren(...CAT.Incasso.map(c=>el("option",c)));$("bIn").hidden=t!=="Incasso";$("bSp").hidden=t!=="Spesa";$("bVer").hidden=t!=="Versamento";$("lnota").hidden=t==="Spesa";$("esito").textContent="";totale()}
+function scegliTipo(t){tipo=t;[...$("tipi").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));$("cat").replaceChildren(...CAT.Incasso.map(c=>el("option",c)));$("bIn").hidden=t!=="Incasso";$("bSp").hidden=t!=="Spesa";$("bVer").hidden=t!=="Versamento";$("bPre").hidden=t!=="Prelievo";$("bSv").hidden=t!=="Svuotamento";cassetto();$("lsede").hidden=mio!=="admin"||CENTRALE(t);$("lnota").hidden=t==="Spesa";$("esito").textContent="";totale()}
 function nuovaSpesa(v={}){
  const d=el("div",null,"box riga");
  const campo=(t,n)=>{const l=el("label",t);l.append(n);return l};
@@ -228,6 +244,8 @@ function voci(){
  const nota=$("nota").value.trim();
  if(tipo==="Incasso")return[["Contanti","impC"],["Elettronico","impE"]].map(([metodo,id])=>({testo:$(id).value,metodo,categoria:$("cat").value,nota}));
  if(tipo==="Versamento")return[{testo:$("impV").value,metodo:"Contanti",categoria:"",nota}];
+ if(tipo==="Svuotamento")return[{testo:$("impS").value,metodo:"Contanti",categoria:"",nota}];
+ if(tipo==="Prelievo")return[{testo:$("impP").value,metodo:$("prda").value,categoria:"",nota}];
  return[...$("spese").children].map(d=>{const g=c=>d.querySelector(c).value;return{testo:g(".s-imp"),metodo:g(".s-met"),categoria:g(".s-cat"),nota:g(".s-nota").trim(),fornitore:nomeNoto(g(".s-forn")),fattura:g(".s-fatt").trim(),dataFattura:g(".s-dfat")}})}
 let fornitori=[];
 const chiave=n=>n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80);
@@ -261,8 +279,11 @@ async function preparaChiusura(){
  $("ch-chi").textContent=k?SEDI[k]+", "+giorno(oggi()):"";
  if(!db||!k||!$("chiusura").open)return;
  try{const o=(await db.doc("chiusure/"+k+"_"+oggi()).get()).data(),p=o||(await db.doc("chiusure/"+k+"_"+ieri(oggi())).get()).data();
+  let dopo=0;
+  if(!o&&p){const res=await db.collection("movimenti").where("sede","==",k).where("data","==",ieri(oggi())).limit(1000).get();
+   for(const x of res.docs){const m=x.data();if(m.tipo==="Svuotamento"&&m.creato>p.creato)dopo+=m.cents}}
   if(g!==giroCh||!p||$("ch-fondo").value)return;
-  $("ch-fondo").value=testo(o?o.fondo:p.contato);if(o&&!$("ch-op").value)$("ch-op").value=o.operatore||"";
+  $("ch-fondo").value=testo(o?o.fondo:Math.max(p.contato-dopo,0));if(o&&!$("ch-op").value)$("ch-op").value=o.operatore||"";
   if(o){$("ch-contato").value=testo(o.contato);$("ch-esito").textContent="Chiusura di oggi già salvata. Se la ripeti, la sostituisce."}}catch(e){}}
 async function chiudiCassa(e){
  e.preventDefault();const k=sedeCh(),d=oggi(),fondo=cents($("ch-fondo").value),contato=cents($("ch-contato").value),box=$("ch-esito"),operatore=$("ch-op").value.trim().replace(/\s+/g," ");
@@ -273,9 +294,9 @@ async function chiudiCassa(e){
  try{
   const res=await db.collection("movimenti").where("sede","==",k).where("data","==",d).limit(1000).get(),m=res.docs.map(x=>x.data());
   const tot=f=>m.reduce((n,x)=>n+(f(x)?x.cents:0),0);
-  const inc=tot(x=>x.tipo==="Incasso"&&x.metodo==="Contanti"),sp=tot(x=>x.tipo==="Spesa"&&x.metodo==="Contanti"),ver=tot(x=>x.tipo==="Versamento");
-  const atteso=fondo+inc-sp-ver,diff=contato-atteso;
-  box.replaceChildren(...[["Fondo cassa",fondo],["+ Incassi contanti",inc],["− Spese contanti",sp],["− Versato in banca",ver],["Deve esserci",atteso],["Hai contato",contato]].map(([n,c])=>{const r=el("p",null,"rc");r.append(el("span",n),el("b",eur(c),"num"));return r}),
+  const inc=tot(x=>x.tipo==="Incasso"&&x.metodo==="Contanti"),sp=tot(x=>x.tipo==="Spesa"&&x.metodo==="Contanti"),ver=tot(x=>x.tipo==="Versamento"),svu=tot(x=>x.tipo==="Svuotamento");
+  const atteso=fondo+inc-sp-ver-svu,diff=contato-atteso;
+  box.replaceChildren(...[["Fondo cassa",fondo],["+ Incassi contanti",inc],["− Spese contanti",sp],...(ver?[["− Versato in banca",ver]]:[]),["− Svuotamento cassa",svu],["Deve esserci",atteso],["Hai contato",contato]].map(([n,c])=>{const r=el("p",null,"rc");r.append(el("span",n),el("b",eur(c),"num"));return r}),
    el("p",diff===0?"La cassa torna.":diff>0?"In più "+eur(diff):"Mancano "+eur(-diff),diff===0?"verdetto in":"verdetto out"));
   await db.doc("chiusure/"+k+"_"+d).set({sede:k,data:d,operatore,fondo,contato,atteso,differenza:diff,creato:new Date().toISOString()});
   box.append(el("p","Chiusura salvata da "+operatore+".","msg"));
@@ -294,14 +315,14 @@ function mostraChiusure(){
  for(const c of a){const li=el("li"),s=el("span",SEDI[c.sede]);s.append(el("small",giorno(c.data)+(c.operatore?" · "+c.operatore:"")+" · fondo "+eur(c.fondo)+" · contati "+eur(c.contato)+" · attesi "+eur(c.atteso)));
   li.append(s,el("b",c.differenza===0?"Torna":(c.differenza>0?"+ ":"− ")+eur(Math.abs(c.differenza)),"num "+(c.differenza===0?"in":"out")));ul.append(li)}}
 function totale(){const t=voci().reduce((a,v)=>a+Math.max(cents(v.testo)||0,0),0);$("totIns").textContent=!t?"":tipo==="Incasso"?"Contanti "+eur(cents($("impC").value)>0?cents($("impC").value):0)+" · POS "+eur(cents($("impE").value)>0?cents($("impE").value):0):"Totale di questo inserimento: "+eur(t)}
-function ruolo(){$("chiusura").open=false;$("login").hidden=!!mio;$("app").hidden=$("esci").hidden=!mio;$("stato").textContent="";if(!mio){unsub.forEach(f=>f());unsub=[];++giro;live={};prima=[];saldi={};return}$("hero").hidden=$("tabs").hidden=mio!=="admin";if(mio!=="admin")scheda("Registra");$("lsede").hidden=mio!=="admin";if(mio!=="admin")$("fsede").value=mio;$("saldi").hidden=$("cambio").hidden=mio!=="admin";$("cambio").open=false;$("fp").reset();$("cmsg").textContent="";carica()}
+function ruolo(){for(const b of $("tipi").children)b.hidden=mio!=="admin"&&SOLOADMIN(b.dataset.t);if(mio!=="admin"&&SOLOADMIN(tipo))scegliTipo("Incasso");$("chiusura").open=false;$("login").hidden=!!mio;$("app").hidden=$("esci").hidden=!mio;$("stato").textContent="";if(!mio){unsub.forEach(f=>f());unsub=[];++giro;live={};prima=[];saldi={};return}$("hero").hidden=$("tabs").hidden=mio!=="admin";if(mio!=="admin")scheda("Registra");$("lsede").hidden=mio!=="admin"||CENTRALE(tipo);if(mio!=="admin")$("fsede").value=mio;$("saldi").hidden=$("cambio").hidden=mio!=="admin";$("cambio").open=false;$("fp").reset();$("cmsg").textContent="";carica()}
 function formSaldi(){const f=$("fs");if(f.contains(document.activeElement))return;f.replaceChildren();
  for(const k of K){const r=el("div",null,"row");for(const c of["cassa","banca"]){const l=el("label",SEDI[k]+", "+c),i=el("input");i.id="s-"+k+"-"+c;i.inputMode="decimal";i.value=(((saldi[k]||{})[c]||0)/100).toFixed(2).replace(".",",");l.append(i);r.append(l)}f.append(r)}
  const b=el("button","Salva i saldi iniziali"),p=el("p",null,"msg");b.disabled=!db||!puo;f.append(b,p)}
 function cents(s){s=s.trim().replace(/[€\s]/g,"");if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");return /^-?\d+(\.\d{1,2})?$/.test(s)?Math.round(Number(s)*100):null}
 $("fsede").append(...K.map(k=>new Option(SEDI[k],k)));
 for(const n of["Registra","Movimenti","Riepilogo"]){const b=el("button",n);b.type="button";b.onclick=()=>scheda(n);$("tabs").append(b)}
-for(const t in CAT){const b=el("button",t==="Versamento"?"In banca":t);b.type="button";b.dataset.t=t;b.onclick=()=>scegliTipo(t);$("tipi").append(b)}
+for(const t in CAT){const b=el("button",t==="Svuotamento"?"Svuota cassa":t);b.type="button";b.dataset.t=t;b.onclick=()=>scegliTipo(t);$("tipi").append(b)}
 $("data").value=oggi();$("data").onchange=()=>toccata=true;
 function periodo(a,b){
  if(!a||!b||a<PRIMO+"-01"||a>b){$("dal").value=dal;$("al").value=al;return}
@@ -311,7 +332,7 @@ $("dal").value=dal;$("al").value=al;
 $("dal").onchange=$("al").onchange=()=>{const a=$("dal").value,b=$("al").value;periodo(a,b)};
 document.querySelectorAll("[data-p]").forEach(x=>x.onclick=()=>{const t=oggi();const l=new Date(t+"T12:00:00Z");l.setUTCDate(l.getUTCDate()-(l.getUTCDay()+6)%7);periodo(x.dataset.p==="oggi"?t:x.dataset.p==="settimana"?l.toISOString().slice(0,10):x.dataset.p==="mese"?t.slice(0,7)+"-01":PRIMO+"-01",t)});
 $("piu").onclick=()=>nuovaSpesa();$("f").oninput=totale;
-$("f").onsubmit=e=>{e.preventDefault();const data=toccata?$("data").value:oggi(),t=tipo,sede=$("fsede").value,msg=x=>$("esito").textContent=x;
+$("f").onsubmit=e=>{e.preventDefault();const data=toccata?$("data").value:oggi(),t=tipo,sede=CENTRALE(tipo)?"az":$("fsede").value,msg=x=>$("esito").textContent=x;
  if(!data||data<PRIMO)return msg("Scegli una data dal 1° dicembre 2026.");
  const tutte=voci(),piene=tutte.filter(v=>v.testo.trim()||(t==="Spesa"&&(v.nota||v.fornitore||v.fattura||v.dataFattura)));
  if(!piene.length)return msg("Scrivi almeno un importo, per esempio 125,50.");
@@ -321,14 +342,14 @@ $("f").onsubmit=e=>{e.preventDefault();const data=toccata?$("data").value:oggi()
  const tot=a=>eur(a.reduce((n,x)=>n+x.m.cents,0));
  const somma=a=>t!=="Incasso"?tot(a):a.map(x=>(x.m.metodo==="Contanti"?"contanti ":"POS ")+eur(x.m.cents)).join(" e ");
  msg("Invio di "+somma(lista)+"…");
- $("impC").value=$("impE").value=$("impV").value=$("nota").value="";$("spese").replaceChildren();nuovaSpesa();totale();toccata=false;$("data").value=oggi();
+ $("impC").value=$("impE").value=$("impV").value=$("impP").value=$("impS").value=$("nota").value="";$("spese").replaceChildren();nuovaSpesa();totale();toccata=false;$("data").value=oggi();
  Promise.allSettled(lista.map(x=>db.collection("movimenti").add(x.m))).then(res=>{
   const ko=lista.filter((x,i)=>res[i].status==="rejected"),ok=lista.filter(x=>!ko.includes(x));
   if(ok.length&&data.slice(0,7)<mese)carica();
   if(!ko.length)return msg(t+": registrati "+somma(ok)+" per "+SEDI[sede]+".");
   if(t==="Spesa"){const vuote=[...$("spese").children].filter(d=>!d.querySelector(".s-imp").value);vuote.forEach(d=>d.remove());ko.forEach(x=>nuovaSpesa(x.v))}
-  else for(const x of ko)$(t==="Versamento"?"impV":x.m.metodo==="Contanti"?"impC":"impE").value=testo(x.m.cents);
-  $("data").value=data;toccata=true;$("fsede").value=sede;scegliTipo(t);
+  else for(const x of ko)$(t==="Svuotamento"?"impS":t==="Prelievo"?"impP":t==="Versamento"?"impV":x.m.metodo==="Contanti"?"impC":"impE").value=testo(x.m.cents);
+  $("data").value=data;toccata=true;if(sede!=="az")$("fsede").value=sede;scegliTipo(t);
   msg((ok.length?"Registrati solo "+somma(ok)+". ":"")+"Non registrati "+somma(ko)+": sono di nuovo nel modulo, premi Registra per riprovare.")});
 };
 $("fs").onsubmit=e=>{e.preventDefault();const o={},p=$("fs").lastChild;for(const k of K){o[k]={};for(const c of["cassa","banca"]){const v=cents($("s-"+k+"-"+c).value);if(v===null){p.textContent="Controlla gli importi.";return}o[k][c]=v}}
@@ -342,23 +363,23 @@ $("pdf").onclick=async()=>{const msg=x=>$("csvmsg").textContent=x;
  const tabella=(head,body,y,num)=>{doc.autoTable({head:[head],body,startY:y,styles:{fontSize:9},headStyles:{fillColor:navy},didParseCell:c=>{if(num.includes(c.column.index))c.cell.styles.halign="right"}});return doc.lastAutoTable.finalY+8};
  doc.setTextColor(...navy);doc.setFontSize(16);doc.text("Grottino Gelateria Café - Prima nota",14,15);
  doc.setFontSize(11);doc.text("Periodo: dal "+giorno(dal)+" al "+giorno(al),14,22);
- const t=[0,0,0,0,0,0],somme=vis().map(k=>{const m=r.filter(x=>x.sede===k),q=f=>m.reduce((n,x)=>n+(f(x)?x.cents:0),0);
+ const t=[0,0,0,0,0,0,0,0,0],somme=vis().map(k=>{const m=r.filter(x=>x.sede===k),q=f=>m.reduce((n,x)=>n+(f(x)?x.cents:0),0);
   const v=[q(x=>x.tipo==="Incasso"&&x.metodo==="Contanti"),q(x=>x.tipo==="Spesa"&&x.metodo==="Contanti"),q(x=>x.tipo==="Versamento")];
-  v.push(v[0]-v[1]-v[2],somma(tutti,k).cassa,q(x=>x.tipo==="Incasso"&&x.metodo!=="Contanti"));v.forEach((n,i)=>t[i]+=n);return[SEDI[k],...v.map(eur)]});
+  v.push(k==="az"?r.reduce((n,x)=>n+(x.tipo==="Svuotamento"?x.cents:0),0):-q(x=>x.tipo==="Svuotamento"),q(x=>x.tipo==="Prelievo"&&x.metodo==="Banca"),q(x=>x.tipo==="Prelievo"&&x.metodo==="Titolare"),somma(r,k).cassa-((saldi[k]||{}).cassa||0),somma(tutti,k).cassa,q(x=>x.tipo==="Incasso"&&x.metodo!=="Contanti"));v.forEach((n,i)=>t[i]+=n);return[SEDI[k],...v.map(eur)]});
  somme.push(["Totale",...t.map(eur)]);
- let y=tabella(["Attività","Incassi contanti","Spese contanti","Versato in banca","Saldo contanti periodo","In cassa al "+giorno(al),"Incassi POS"],somme,28,[1,2,3,4,5,6]);
- tabella(["Data","Attività","Movimento","Fornitore / fattura","Pagamento","Importo","Nota"],r.map(m=>[giorno(m.data),SEDI[m.sede],m.tipo==="Versamento"?"Versamento in banca":m.tipo+" - "+m.categoria,
-  [m.fornitore,m.fattura?"n. "+m.fattura:"",m.dataFattura?"del "+giorno(m.dataFattura):""].filter(Boolean).join(" "),m.tipo==="Incasso"&&m.metodo!=="Contanti"?"POS":m.metodo,(m.tipo==="Spesa"?"- ":"")+eur(m.cents),m.nota||""]),y,[5]);
+ let y=tabella(["Attività","Incassi contanti","Spese contanti","Versato in banca","Svuotamenti","Prelevato da banca","Prelievo titolare","Saldo contanti periodo","In cassa al "+giorno(al),"Incassi POS"],somme,28,[1,2,3,4,5,6,7,8,9]);
+ tabella(["Data","Attività","Movimento","Fornitore / fattura","Pagamento","Importo","Nota"],r.map(m=>[giorno(m.data),SEDI[m.sede],SOLOADMIN(m.tipo)?nomeMov(m):m.tipo+" - "+m.categoria,
+  [m.fornitore,m.fattura?"n. "+m.fattura:"",m.dataFattura?"del "+giorno(m.dataFattura):""].filter(Boolean).join(" "),m.tipo==="Incasso"&&m.metodo!=="Contanti"?"POS":m.tipo==="Prelievo"?"":m.metodo,(m.tipo==="Spesa"||m.metodo==="Titolare"?"- ":"")+eur(m.cents),m.nota||""]),y,[5]);
  try{await dl.save({filename:"prima-nota-"+dal+"_"+al+".pdf",data:doc.output("blob")});msg("")}catch(e){msg("Download non eseguito.")}};
 $("csv").onclick=async()=>{if(!dl){$("csvmsg").textContent="Qui il download non è disponibile.";return}
  const q=v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
  const out=["Data;Attività;Tipo;Voce;Pagamento;Importo;Fornitore;N. fattura;Data fattura;Nota"].concat(righe().reverse().map(m=>[q(m.data),q(SEDI[m.sede]),q(m.tipo),q(m.categoria),q(m.tipo==="Incasso"&&m.metodo!=="Contanti"?"POS":m.metodo),(m.cents/100).toFixed(2).replace(".",","),q(m.fornitore||""),q(m.fattura||""),q(m.dataFattura||""),q(m.nota)].join(";")));
  try{await dl.save({filename:"prima-nota-"+dal+"_"+al+".csv",data:"\ufeff"+out.join("\r\n")})}catch(e){$("csvmsg").textContent="Download non eseguito."}};
-for(const k of K)$("fsed").append(new Option(SEDI[k],k));
+for(const k of[...K,"az"])$("fsed").append(new Option(SEDI[k],k));
 $("cerca").oninput=$("ftipo").onchange=$("fsed").onchange=()=>lista(righe());
 $("mod").onsubmit=salvaModifica;$("m-no").onclick=()=>{inModifica=null;$("mod").hidden=true};
 $("fn").onsubmit=salvaNomi;
-$("fc").onsubmit=chiudiCassa;$("chiusura").ontoggle=preparaChiusura;$("fsede").onchange=preparaChiusura;
+$("fc").onsubmit=chiudiCassa;$("chiusura").ontoggle=preparaChiusura;$("fsede").onchange=()=>{preparaChiusura();cassetto()};
 nuovaSpesa();scegliTipo("Incasso");scheda(tab);formSaldi();
 try{const n=JSON.parse(localStorage.getItem("nomi"));if(n)applicaNomi(n)}catch(e){}
 avvia().catch(()=>$("stato").textContent="Collegamento non riuscito. Controlla internet e il file config.js, poi ricarica.");

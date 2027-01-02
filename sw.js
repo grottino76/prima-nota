@@ -1,5 +1,5 @@
 // rete prima, copia salvata se manca internet
-const C="prima-nota-7";
+const C="prima-nota-9";
 self.addEventListener("install",()=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(clients.claim()));
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);
